@@ -102,7 +102,7 @@ public class DonationQueryService {
 
     private String noteFor(PaymentStatus paymentStatus) {
         if (paymentStatus == PaymentStatus.REFUND_INITIATED) {
-            return "Your payment was received but could not be added to the campaign. A refund will be sent to you.";
+            return "Your payment was received but could not be added to the campaign. A refund (minus the 10% service fee) will be sent to you.";
         }
         if (paymentStatus == PaymentStatus.REFUNDED) {
             return "This payment has been refunded.";

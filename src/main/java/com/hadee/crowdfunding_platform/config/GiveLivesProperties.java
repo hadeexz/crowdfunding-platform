@@ -31,4 +31,16 @@ public class GiveLivesProperties {
 
     @Value("${givelives.pending-donation-expiry-minutes}")
     private int pendingDonationExpiryMinutes;
+
+        @Value("${givelives.deadline-job-interval-ms}")
+    private long deadlineJobIntervalMs;
+
+    @Value("${givelives.refund-job-interval-ms}")
+    private long refundJobIntervalMs;
+
+    @Value("${givelives.job-batch-size}")
+    private int jobBatchSize;
+
+    @Value("${givelives.refund-max-attempts}")
+    private int refundMaxAttempts;
 }

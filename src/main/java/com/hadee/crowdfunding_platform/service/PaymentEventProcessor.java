@@ -124,7 +124,8 @@ public class PaymentEventProcessor {
             // The money arrived but the campaign cannot take it: a refund is owed.
             // The campaign total is NOT changed.
             tx.setStatus(PaymentStatus.REFUND_INITIATED);
-            tx.setRefundAmount(tx.getAmount());
+            // Decision: every refund keeps the 10% service fee, so the donor gets the net amount back
+            tx.setRefundAmount(tx.getNetAmount());
             tx.setFailureReason("Campaign could not accept this payment. Refund due.");
 
             donation.setStatus(DonationStatus.FAILED);
