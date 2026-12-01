@@ -100,12 +100,12 @@ public class DonationQueryService {
         return new CampaignDonorResponse(name, d.isAnonymous(), d.getAmount(), d.getCompletedAt());
     }
 
-    private String noteFor(PaymentStatus paymentStatus) {
+        private String noteFor(PaymentStatus paymentStatus) {
         if (paymentStatus == PaymentStatus.REFUND_INITIATED) {
-            return "Your payment was received but could not be added to the campaign. A refund (minus the 10% service fee) will be sent to you.";
+            return "Your refund (minus the 10% service fee) is being processed.";
         }
         if (paymentStatus == PaymentStatus.REFUNDED) {
-            return "This payment has been refunded.";
+            return "This payment has been refunded (minus the 10% service fee).";
         }
         return null;
     }
