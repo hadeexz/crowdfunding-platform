@@ -11,6 +11,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.contains;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -146,5 +147,14 @@ class RefundStateServiceTest {
 
         assertFalse(service.complete(request, "rfnd_mock_1"));
         verifyNoInteractions(donationRepo);
+    }
+
+
+    @Test
+    void recording_a_failure_saves_the_reason_and_counts_the_attempt() {
+        service.recordFailure(1L, "gateway down");
+
+        verify(paymentRepo).recordRefundFailure(eq(1L), eq(PaymentStatus.REFUND_INITIATED),
+                contains("gateway down"));
     }
 }

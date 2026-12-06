@@ -14,6 +14,9 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import java.util.Collection;
 
+import com.hadee.crowdfunding_platform.entity.enums.DonationStatus;
+import com.hadee.crowdfunding_platform.entity.enums.PaymentStatus;
+
 import com.hadee.crowdfunding_platform.entity.Campaign;
 import com.hadee.crowdfunding_platform.entity.enums.CampaignStatus;
 
@@ -30,6 +33,18 @@ public interface CampaignRepository
                               @Param("now") LocalDateTime now,
                               Pageable pageable);
 
+        // Campaigns in the given status that had donations refunded and have NO refund still open
+    @Query("select c.id from Campaign c where c.status = :campaignStatus "
+            + "and exists (select d.id from Donation d "
+            + "            where d.campaign = c and d.status = :refundedDonation) "
+            + "and not exists (select p.id from PaymentTransaction p "
+            + "                where p.donation.campaign = c and p.status in :openPayments) "
+            + "order by c.id")
+    List<Long> findReadyToMarkRefunded(@Param("campaignStatus") CampaignStatus campaignStatus,
+                                       @Param("refundedDonation") DonationStatus refundedDonation,
+                                       @Param("openPayments") Collection<PaymentStatus> openPayments,
+                                       Pageable pageable);
+
     List<Campaign> findByStatus(CampaignStatus status);
 
     List<Campaign> findByStatusAndDeadlineBefore(CampaignStatus status, LocalDateTime time);
@@ -41,4 +56,10 @@ public interface CampaignRepository
     @Override
     @EntityGraph(attributePaths = "creator")
     Page<Campaign> findAll(Specification<Campaign> spec, Pageable pageable);
+
+        // Campaigns in the given status that have no payout yet
+    @Query("select c.id from Campaign c where c.status = :status "
+            + "and not exists (select p.id from Payout p where p.campaign = c) "
+            + "order by c.id")
+    List<Long> findIdsWithoutPayout(@Param("status") CampaignStatus status, Pageable pageable);
 }

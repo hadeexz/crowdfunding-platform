@@ -1122,3 +1122,10 @@ GO
 IF COL_LENGTH('dbo.campaigns', 'image_url') IS NULL
     ALTER TABLE dbo.campaigns ADD image_url NVARCHAR(500) NULL;
 GO
+
+/* ---- Phase 6 change: count refund attempts ---- */
+IF COL_LENGTH('dbo.payment_transactions', 'refund_attempts') IS NULL
+    ALTER TABLE dbo.payment_transactions
+        ADD refund_attempts INT NOT NULL
+            CONSTRAINT DF_payment_transactions_refund_attempts DEFAULT 0;
+GO

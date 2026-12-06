@@ -112,7 +112,7 @@ public class RefundStateService {
         if (reason.length() > 500) {
             reason = reason.substring(0, 500);
         }
-        paymentTransactionRepository.updateFailureReason(
+                paymentTransactionRepository.recordRefundFailure(
                 transactionId, PaymentStatus.REFUND_INITIATED, reason);
     }
 }
