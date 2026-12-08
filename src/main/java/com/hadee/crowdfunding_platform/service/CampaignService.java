@@ -168,7 +168,8 @@ public class CampaignService {
         // Start with the always-on block, then add only what the visitor asked for
         Specification<Campaign> spec = CampaignSpecifications.hasStatus(effectiveStatus);
 
-        // Until the deadline scheduler exists, hide "ACTIVE" campaigns that already expired
+               // The deadline job closes expired campaigns once a minute. This filter hides them
+        // in the short gap before the job has run.
         if (effectiveStatus == CampaignStatus.ACTIVE) {
             spec = spec.and(CampaignSpecifications.deadlineAfter(LocalDateTime.now(ZoneOffset.UTC)));
         }

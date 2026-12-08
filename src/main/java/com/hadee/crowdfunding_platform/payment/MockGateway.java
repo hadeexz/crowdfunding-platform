@@ -8,6 +8,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import com.hadee.crowdfunding_platform.service.RazorpaySignatureVerifier;
+import com.hadee.crowdfunding_platform.exception.PaymentGatewayException;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -18,14 +19,21 @@ public class MockGateway implements PaymentGateway {
 
     public static final String ORDER_PREFIX = "order_mock_";
 
-    private final RazorpaySignatureVerifier signatureVerifier;
+        private final RazorpaySignatureVerifier signatureVerifier;
     private final String mockSecret;
+    // Test switch: when true, every refund fails on purpose
+    private final boolean refundFails;
 
     public MockGateway(RazorpaySignatureVerifier signatureVerifier,
-                       @Value("${givelives.payment.mock-secret}") String mockSecret) {
+                       @Value("${givelives.payment.mock-secret}") String mockSecret,
+                       @Value("${givelives.payment.mock-refund-fail:false}") boolean refundFails) {
         this.signatureVerifier = signatureVerifier;
         this.mockSecret = mockSecret;
+        this.refundFails = refundFails;
         log.warn("MOCK payment gateway is ACTIVE. Development only: no real money moves.");
+        if (refundFails) {
+            log.warn("MOCK refund failure switch is ON: every refund will fail on purpose.");
+        }
     }
 
     @Override
@@ -41,6 +49,22 @@ public class MockGateway implements PaymentGateway {
     @Override
     public String createOrder(Long donationId, Long campaignId, BigDecimal amount) {
         return ORDER_PREFIX + randomPart();
+    }
+
+        @Override
+    public String refund(String paymentId, BigDecimal amount, String receipt) {
+        // Like the order check in the mock bank: the mock only refunds its own fake payments
+        if (paymentId == null || !paymentId.startsWith("pay_mock_")) {
+            throw new PaymentGatewayException("Not a mock payment: " + paymentId);
+        }
+        if (amount == null || amount.signum() <= 0) {
+            throw new IllegalArgumentException("Refund amount must be more than zero");
+        }
+        if (refundFails) {
+            throw new PaymentGatewayException("Mock gateway: refund failed (simulated)");
+        }
+        // Fits the database column razorpay_refund_id (max 50 characters)
+        return "rfnd_mock_" + randomPart();
     }
 
     @Override

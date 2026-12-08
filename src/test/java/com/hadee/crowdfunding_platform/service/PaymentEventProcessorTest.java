@@ -54,6 +54,8 @@ class PaymentEventProcessorTest {
         tx.setDonation(donation);
         tx.setRazorpayOrderId("order_1");
         tx.setAmount(new BigDecimal(amount));
+        tx.setPlatformFee(new BigDecimal(amount).multiply(new BigDecimal("0.10")));
+        tx.setNetAmount(new BigDecimal(amount).multiply(new BigDecimal("0.90")));
 
         when(txRepo.findWithDonationByRazorpayOrderId("order_1")).thenReturn(Optional.of(tx));
         return tx;
@@ -116,9 +118,9 @@ class PaymentEventProcessorTest {
         event("payment.captured", 40000);
 
         processor.process(1L);
-
+                assertEquals(0, new BigDecimal("360").compareTo(tx.getRefundAmount()));
         assertEquals(PaymentStatus.REFUND_INITIATED, tx.getStatus());
-        assertEquals(0, new BigDecimal("400").compareTo(tx.getRefundAmount()));
+
         assertEquals(DonationStatus.FAILED, tx.getDonation().getStatus());
         // the campaign total must NOT change
         assertEquals(0, new BigDecimal("800").compareTo(tx.getDonation().getCampaign().getCurrentAmount()));

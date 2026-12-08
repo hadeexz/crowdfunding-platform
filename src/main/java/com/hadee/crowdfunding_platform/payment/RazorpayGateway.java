@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import org.json.JSONObject;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
+import com.razorpay.Refund;
 
 import com.hadee.crowdfunding_platform.config.RazorpayProperties;
 import com.hadee.crowdfunding_platform.exception.PaymentGatewayException;
@@ -54,6 +55,24 @@ public class RazorpayGateway implements PaymentGateway {
             return order.get("id");
         } catch (RazorpayException e) {
             throw new PaymentGatewayException("Razorpay order creation failed: " + e.getMessage());
+        }
+    }
+
+        @Override
+    public String refund(String paymentId, BigDecimal amount, String receipt) {
+        try {
+            // Razorpay counts in paise: rupees x 100
+            long paise = amount.movePointRight(2).longValueExact();
+
+            JSONObject refundRequest = new JSONObject();
+            refundRequest.put("amount", paise);   // less than the payment = partial refund
+            refundRequest.put("speed", "normal");
+            refundRequest.put("receipt", receipt);
+
+            Refund refund = razorpayClient.payments.refund(paymentId, refundRequest);
+            return refund.get("id");
+        } catch (RazorpayException e) {
+            throw new PaymentGatewayException("Razorpay refund failed: " + e.getMessage());
         }
     }
 

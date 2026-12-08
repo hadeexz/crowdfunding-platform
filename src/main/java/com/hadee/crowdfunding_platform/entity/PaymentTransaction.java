@@ -72,6 +72,10 @@ public class PaymentTransaction {
     @Column(name = "refunded_at")
     private LocalDateTime refundedAt;
 
+ // How many times sending the refund failed (the job gives up after a limit)
+    @Column(name = "refund_attempts", nullable = false)
+    private int refundAttempts;
+
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
 

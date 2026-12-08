@@ -18,4 +18,12 @@ public interface PaymentGateway {
 
     /** True only if the webhook body was really signed by the gateway */
     boolean verifyWebhookSignature(String rawBody, String signature);
+
+        /**
+     * Sends money back for a payment that was already paid.
+     * paymentId = the gateway's payment id, amount = how much to send back (rupees),
+     * receipt = our own reference. Returns the gateway's refund id.
+     * Throws PaymentGatewayException if the gateway could not do it.
+     */
+    String refund(String paymentId, BigDecimal amount, String receipt);
 }
