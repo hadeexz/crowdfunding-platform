@@ -4,6 +4,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import com.hadee.crowdfunding_platform.service.CampaignDeadlineService;
+import com.hadee.crowdfunding_platform.service.CampaignRefundApprovalService;
 import com.hadee.crowdfunding_platform.service.PayoutAdminService;
 import com.hadee.crowdfunding_platform.service.PayoutCreationService;
 
@@ -18,6 +19,7 @@ public class CampaignDeadlineJob {
     private final CampaignDeadlineService deadlineService;
     private final PayoutCreationService payoutCreationService;
     private final PayoutAdminService payoutAdminService;
+    private final CampaignRefundApprovalService refundApprovalService;
 
     // fixedDelay: the next run starts AFTER the previous one finished, so runs never overlap.
     @Scheduled(fixedDelayString = "${givelives.deadline-job-interval-ms}", initialDelay = 30_000)
@@ -39,6 +41,12 @@ public class CampaignDeadlineJob {
             payoutAdminService.releasePendingPayouts();
         } catch (RuntimeException e) {
             log.error("Automatic payout release failed", e);
+        }
+        // 4. Mark suspended campaigns REFUNDED once all their approved refunds are done
+        try {
+            refundApprovalService.finishApprovedCampaigns();
+        } catch (RuntimeException e) {
+            log.error("Finishing refunded campaigns failed", e);
         }
     }
 }

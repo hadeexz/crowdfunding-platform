@@ -111,4 +111,17 @@ public interface PaymentTransactionRepository extends JpaRepository<PaymentTrans
             + "where p.donation.campaign.id = :campaignId and p.status = :status")
     PayoutTotals sumForPayout(@Param("campaignId") Long campaignId,
                               @Param("status") PaymentStatus status);
+
+
+
+                                  // Moves ALL counted payments of one campaign into "refund owed", and records how much we owe.
+    // The refund is the NET amount, so the 10% service fee stays with us. Returns how many changed.
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("update PaymentTransaction p set p.status = :to, p.refundAmount = p.netAmount, "
+            + "p.failureReason = null "
+            + "where p.status = :from "
+            + "and p.donation.id in (select d.id from Donation d where d.campaign.id = :campaignId)")
+    int markCampaignPaymentsForRefund(@Param("campaignId") Long campaignId,
+                                      @Param("from") PaymentStatus from,
+                                      @Param("to") PaymentStatus to);
 }

@@ -16,12 +16,40 @@ import java.util.Collection;
 
 import com.hadee.crowdfunding_platform.entity.enums.DonationStatus;
 import com.hadee.crowdfunding_platform.entity.enums.PaymentStatus;
+import com.hadee.crowdfunding_platform.entity.enums.AdminActionType;
+
+
+import com.hadee.crowdfunding_platform.entity.enums.AdminActionType;
+import com.hadee.crowdfunding_platform.entity.enums.AdminTargetType;
+import com.hadee.crowdfunding_platform.entity.enums.DonationStatus;
+import com.hadee.crowdfunding_platform.entity.enums.PaymentStatus;
+
 
 import com.hadee.crowdfunding_platform.entity.Campaign;
 import com.hadee.crowdfunding_platform.entity.enums.CampaignStatus;
 
 public interface CampaignRepository
         extends JpaRepository<Campaign, Long>, JpaSpecificationExecutor<Campaign> {
+
+                // The admin's review list, oldest suspension first, creator loaded in the same query
+    @EntityGraph(attributePaths = "creator")
+    List<Campaign> findByStatusOrderBySuspendedAtAsc(CampaignStatus status);
+
+    // Suspended campaigns whose refund was approved by an admin and is now fully done:
+    // at least one donation refunded, and no payment still open
+    @Query("select c.id from Campaign c where c.status = :status "
+            + "and exists (select a.id from AdminAction a where a.targetType = :targetType "
+            + "and a.targetId = c.id and a.actionType = :actionType) "
+            + "and exists (select d.id from Donation d where d.campaign = c and d.status = :refunded) "
+            + "and not exists (select p.id from PaymentTransaction p "
+            + "where p.donation.campaign = c and p.status in :open) "
+            + "order by c.id")
+    List<Long> findIdsReadyForSuspendedRefundClose(@Param("status") CampaignStatus status,
+                                                   @Param("targetType") AdminTargetType targetType,
+                                                   @Param("actionType") AdminActionType actionType,
+                                                   @Param("refunded") DonationStatus refunded,
+                                                   @Param("open") Collection<PaymentStatus> open,
+                                                   Pageable pageable);
 
     List<Campaign> findByCreatorId(Long creatorId);
 
