@@ -40,3 +40,7 @@ build/
 # Logs and VS Code Code Runner leftovers
 *.log
 tempCodeRunnerFile.java
+
+
+*.class
+*.zip
