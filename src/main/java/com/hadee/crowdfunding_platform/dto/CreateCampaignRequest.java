@@ -10,6 +10,8 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+import jakarta.validation.constraints.Positive;
+
 public record CreateCampaignRequest(
 
         @NotBlank(message = "Title is required")
@@ -29,6 +31,11 @@ public record CreateCampaignRequest(
         CampaignCategory category,
 
         @NotNull(message = "Goal amount is required")
+                @NotNull(message = "Goal amount is required")
+        @Positive(message = "Goal amount must be greater than zero")
+        @Digits(integer = 10, fraction = 2,
+                message = "Goal amount can have at most 10 digits and 2 decimals")
+        
         @Digits(integer = 10, fraction = 2,
                 message = "Goal amount can have at most 10 digits and 2 decimals")
         BigDecimal goalAmount,
