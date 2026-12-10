@@ -42,9 +42,7 @@ public class SecurityConfig {
                         // Payment gateway calls this without a login token; the signature protects it
                         .requestMatchers(HttpMethod.POST, "/api/webhooks/razorpay").permitAll()
 
-                        // DEV ONLY test page: remove before deployment
-                        .requestMatchers(HttpMethod.GET, "/checkout-test.html").permitAll()
-
+                        
                         // "my" is listed FIRST so it stays private: Spring uses the first rule that matches.
                         .requestMatchers(HttpMethod.GET, "/api/campaigns/my").authenticated()
 
