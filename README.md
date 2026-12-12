@@ -1,4 +1,4 @@
-# GiveLives
+**Live demo:** [Swagger UI](https://givelives.onrender.com/swagger-ui.html) (free hosting, so the first load can take a minute or more)
 
 A crowdfunding backend where every campaign has a **goal** and a **deadline**. When the deadline passes, the system decides the result by itself: the creator is paid, or the donors are refunded.
 
