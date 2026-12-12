@@ -21,10 +21,14 @@ import com.hadee.crowdfunding_platform.security.UserPrincipal;
 import com.hadee.crowdfunding_platform.service.DonationQueryService;
 import com.hadee.crowdfunding_platform.service.DonationService;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 
 @RestController
 @RequestMapping("/api/donations")
+@Tag(name = "Donations", description = "Donate and view your donations")
 public class DonationController {
 
     private final DonationService donationService;
@@ -36,6 +40,7 @@ public class DonationController {
         this.donationQueryService = donationQueryService;
     }
 
+    @Operation(summary = "Start a donation and get a payment order")
     @PostMapping
     public ResponseEntity<DonationOrderResponse> create(
             @AuthenticationPrincipal UserPrincipal principal,

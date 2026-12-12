@@ -17,9 +17,12 @@ import com.hadee.crowdfunding_platform.security.UserPrincipal;
 import com.hadee.crowdfunding_platform.service.AuthService;
 
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 
 @RestController
 @RequestMapping("/api/auth")
+@Tag(name = "Authentication", description = "Register, log in, current user")
 public class AuthController {
 
     private final AuthService authService;
@@ -34,6 +37,7 @@ public class AuthController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
+    @Operation(summary = "Log in and get a token")
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
         return ResponseEntity.ok(authService.login(request));

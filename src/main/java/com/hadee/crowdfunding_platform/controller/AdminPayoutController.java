@@ -18,13 +18,18 @@ import com.hadee.crowdfunding_platform.entity.enums.PayoutStatus;
 import com.hadee.crowdfunding_platform.security.UserPrincipal;
 import com.hadee.crowdfunding_platform.service.PayoutAdminService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 
 @RestController
 @RequestMapping("/api/admin/payouts")
 @RequiredArgsConstructor
+@Tag(name = "Admin: Payouts", description = "Review and release payouts")
 public class AdminPayoutController {
 
     private final PayoutAdminService payoutAdminService;
@@ -56,6 +61,7 @@ public class AdminPayoutController {
                         httpRequest.getRemoteAddr()));
     }
 
+    @Operation(summary = "Release an approved payout")
     @PostMapping("/{id}/release")
     public ResponseEntity<PayoutResponse> release(
             @AuthenticationPrincipal UserPrincipal principal,

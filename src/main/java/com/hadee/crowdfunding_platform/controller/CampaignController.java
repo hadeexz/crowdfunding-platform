@@ -24,9 +24,12 @@ import com.hadee.crowdfunding_platform.security.UserPrincipal;
 import com.hadee.crowdfunding_platform.service.CampaignService;
 
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 
 @RestController
 @RequestMapping("/api/campaigns")
+@Tag(name = "Campaigns", description = "Create, browse and edit campaigns")
 public class CampaignController {
 
     private final CampaignService campaignService;
@@ -35,6 +38,7 @@ public class CampaignController {
         this.campaignService = campaignService;
     }
 
+    @Operation(summary = "Create a campaign (verified creators only)")
     @PostMapping
     public ResponseEntity<CampaignResponse> create(
             @AuthenticationPrincipal UserPrincipal principal,
