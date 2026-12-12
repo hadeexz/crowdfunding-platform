@@ -38,13 +38,17 @@ public class SecurityConfig {
                                 "/api/auth/register",
                                 "/api/auth/login").permitAll()
                         .requestMatchers("/error").permitAll()
+                        // Swagger documentation page and the API description it reads
+                        .requestMatchers(HttpMethod.GET,
+                        "/swagger-ui.html",
+                        "/swagger-ui/**",
+                        "/v3/api-docs",
+                        "/v3/api-docs/**").permitAll()
 
                         // Payment gateway calls this without a login token; the signature protects it
                         .requestMatchers(HttpMethod.POST, "/api/webhooks/razorpay").permitAll()
 
-                        // DEV ONLY test page: remove before deployment
-                        .requestMatchers(HttpMethod.GET, "/checkout-test.html").permitAll()
-
+                        
                         // "my" is listed FIRST so it stays private: Spring uses the first rule that matches.
                         .requestMatchers(HttpMethod.GET, "/api/campaigns/my").authenticated()
 

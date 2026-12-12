@@ -14,10 +14,13 @@ import com.hadee.crowdfunding_platform.dto.SubmitKycRequest;
 import com.hadee.crowdfunding_platform.security.UserPrincipal;
 import com.hadee.crowdfunding_platform.service.KycService;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequestMapping("/api/kyc")
+@Tag(name = "KYC", description = "Creator identity verification")
 public class KycController {
 
     private final KycService kycService;

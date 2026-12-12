@@ -20,9 +20,11 @@ import com.hadee.crowdfunding_platform.service.AdminKycService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequestMapping("/api/admin/kyc")
+@Tag(name = "Admin: KYC", description = "Approve or reject creators")
 public class AdminKycController {
 
     private final AdminKycService adminKycService;

@@ -14,13 +14,16 @@ import com.hadee.crowdfunding_platform.dto.UserModerationResponse;
 import com.hadee.crowdfunding_platform.security.UserPrincipal;
 import com.hadee.crowdfunding_platform.service.ModerationService;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequestMapping("/api/admin")
 @RequiredArgsConstructor
+@Tag(name = "Admin: Moderation", description = "Suspend campaigns and ban users")
 public class AdminModerationController {
 
     private final ModerationService moderationService;

@@ -14,8 +14,12 @@ import com.hadee.crowdfunding_platform.entity.enums.Role;
 import com.hadee.crowdfunding_platform.security.UserPrincipal;
 import com.hadee.crowdfunding_platform.service.DonationQueryService;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
 @RequestMapping("/api/campaigns/{campaignId}/donations")
+@Tag(name = "Supporters", description = "Public donor list of a campaign")
 public class CampaignDonationsController {
 
     private final DonationQueryService donationQueryService;

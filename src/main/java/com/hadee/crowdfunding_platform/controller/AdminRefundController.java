@@ -17,13 +17,18 @@ import com.hadee.crowdfunding_platform.dto.SuspendedCampaignResponse;
 import com.hadee.crowdfunding_platform.security.UserPrincipal;
 import com.hadee.crowdfunding_platform.service.CampaignRefundApprovalService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 
 @RestController
 @RequestMapping("/api/admin/campaigns")
 @RequiredArgsConstructor
+@Tag(name = "Admin: Suspended refunds", description = "Refunds for suspended campaigns")
 public class AdminRefundController {
 
     private final CampaignRefundApprovalService refundApprovalService;
@@ -34,6 +39,7 @@ public class AdminRefundController {
         return ResponseEntity.ok(refundApprovalService.listSuspended());
     }
 
+    @Operation(summary = "Approve refunds for a suspended campaign")
     @PostMapping("/{id}/approve-refund")
     public ResponseEntity<RefundApprovalResponse> approveRefund(
             @AuthenticationPrincipal UserPrincipal principal,

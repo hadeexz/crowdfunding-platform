@@ -11,8 +11,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.hadee.crowdfunding_platform.service.WebhookService;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
 @RequestMapping("/api/webhooks")
+@Tag(name = "Webhooks", description = "Called by the payment gateway")
 public class WebhookController {
 
     private final WebhookService webhookService;

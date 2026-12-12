@@ -16,12 +16,18 @@ import com.hadee.crowdfunding_platform.dto.MockResendRequest;
 import com.hadee.crowdfunding_platform.security.UserPrincipal;
 import com.hadee.crowdfunding_platform.service.MockPaymentService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
+
 
 // DEV ONLY: exists only when givelives.payment.provider=mock
 @RestController
 @RequestMapping("/api/mock-payments")
 @ConditionalOnProperty(name = "givelives.payment.provider", havingValue = "mock")
+@Tag(name = "Mock payments", description = "Demo only, no real money")
 public class MockPaymentController {
 
     private final MockPaymentService mockPaymentService;
@@ -30,6 +36,7 @@ public class MockPaymentController {
         this.mockPaymentService = mockPaymentService;
     }
 
+    @Operation(summary = "Pretend to pay an order (demo only)")
     @PostMapping("/pay")
     public ResponseEntity<MockPaymentResponse> pay(
             @AuthenticationPrincipal UserPrincipal principal,
