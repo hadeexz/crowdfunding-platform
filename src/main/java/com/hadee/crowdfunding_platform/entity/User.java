@@ -62,6 +62,22 @@ public class User {
     @Column(name = "ban_reason", length = 500)
     private String banReason;
 
+    @Column(name = "email_verified", nullable = false)
+    private boolean emailVerified;
+
+    @Nationalized
+    @Column(name = "email_code_hash", length = 255)
+    private String emailCodeHash;
+
+    @Column(name = "email_code_expires_at")
+    private LocalDateTime emailCodeExpiresAt;
+
+    @Column(name = "email_code_sent_at")
+    private LocalDateTime emailCodeSentAt;
+
+    @Column(name = "email_code_attempts", nullable = false)
+    private int emailCodeAttempts;
+
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
 

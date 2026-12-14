@@ -13,7 +13,9 @@ import com.hadee.crowdfunding_platform.entity.enums.AccountType;
 import com.hadee.crowdfunding_platform.entity.enums.Role;
 import com.hadee.crowdfunding_platform.entity.enums.VerificationStatus;
 import com.hadee.crowdfunding_platform.exception.AccountBannedException;
+import com.hadee.crowdfunding_platform.exception.ConflictException;
 import com.hadee.crowdfunding_platform.exception.EmailAlreadyExistsException;
+import com.hadee.crowdfunding_platform.exception.EmailNotVerifiedException;
 import com.hadee.crowdfunding_platform.exception.InvalidCredentialsException;
 import com.hadee.crowdfunding_platform.repository.UserRepository;
 
@@ -23,13 +25,16 @@ public class AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final EmailVerificationService emailVerificationService;
 
     public AuthService(UserRepository userRepository,
                        PasswordEncoder passwordEncoder,
-                       JwtService jwtService) {
+                       JwtService jwtService,
+                       EmailVerificationService emailVerificationService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
+        this.emailVerificationService = emailVerificationService;
     }
 
     @Transactional
@@ -42,11 +47,16 @@ public class AuthService {
 
         String email = request.email().trim().toLowerCase();
 
-        if (userRepository.existsByEmail(email)) {
+        // An account that never proved its email can be registered again
+        User user = userRepository.findByEmail(email).orElseGet(User::new);
+
+        if (user.isEmailVerified() || user.isBanned() || user.getRole() == Role.ADMIN) {
             throw new EmailAlreadyExistsException("An account with this email already exists");
         }
+        if (emailVerificationService.sentRecently(user)) {
+            throw new ConflictException("Please wait a minute before trying again");
+        }
 
-        User user = new User();
         user.setFullName(request.fullName().trim());
         user.setEmail(email);
         user.setPasswordHash(passwordEncoder.encode(request.password()));
@@ -61,6 +71,9 @@ public class AuthService {
         }
 
         User saved = userRepository.save(user);
+
+        // If the email cannot be sent, the whole registration is undone
+        emailVerificationService.sendCode(saved);
         return toResponse(saved);
     }
 
@@ -80,6 +93,10 @@ public class AuthService {
         // Ban is checked only AFTER the password is proven correct
         if (user.isBanned()) {
             throw new AccountBannedException("This account has been suspended");
+        }
+
+        if (!user.isEmailVerified()) {
+            throw new EmailNotVerifiedException("Please verify your email before logging in");
         }
 
         String token = jwtService.generateToken(user);

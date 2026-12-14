@@ -1,5 +1,7 @@
 package com.hadee.crowdfunding_platform.controller;
 
+import java.util.Map;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -12,6 +14,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.hadee.crowdfunding_platform.dto.LoginRequest;
 import com.hadee.crowdfunding_platform.dto.LoginResponse;
 import com.hadee.crowdfunding_platform.dto.RegisterRequest;
+import com.hadee.crowdfunding_platform.dto.ResendCodeRequest;
+import com.hadee.crowdfunding_platform.dto.VerifyEmailRequest;
+import com.hadee.crowdfunding_platform.service.EmailVerificationService;
 import com.hadee.crowdfunding_platform.dto.UserResponse;
 import com.hadee.crowdfunding_platform.security.UserPrincipal;
 import com.hadee.crowdfunding_platform.service.AuthService;
@@ -27,8 +32,29 @@ public class AuthController {
 
     private final AuthService authService;
 
-    public AuthController(AuthService authService) {
+    private final EmailVerificationService emailVerificationService;
+
+    public AuthController(AuthService authService,
+                          EmailVerificationService emailVerificationService) {
         this.authService = authService;
+        this.emailVerificationService = emailVerificationService;
+    }
+
+    @Operation(summary = "Confirm your email with the 6-digit code")
+    @PostMapping("/verify-email")
+    public ResponseEntity<Map<String, String>> verifyEmail(
+            @Valid @RequestBody VerifyEmailRequest request) {
+        emailVerificationService.verify(request.email(), request.password(), request.code());
+        return ResponseEntity.ok(Map.of("message", "Email verified. You can log in now."));
+    }
+
+    @Operation(summary = "Send a new code")
+    @PostMapping("/resend-code")
+    public ResponseEntity<Map<String, String>> resendCode(
+            @Valid @RequestBody ResendCodeRequest request) {
+        emailVerificationService.resend(request.email());
+        return ResponseEntity.ok(Map.of("message",
+                "If this account needs verification, a code has been sent."));
     }
 
     @PostMapping("/register")

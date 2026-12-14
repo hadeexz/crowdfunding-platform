@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create account | GiveLives</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body class="auth">
+    <aside class="auth-side">
+        <a class="auth-logo" href="index.html">Give<span>Lives</span></a>
+        <blockquote>Small gifts, given together, can save a life.</blockquote>
+        <p>Portfolio demo project. No real money is collected.</p>
+    </aside>
+
+    <main class="auth-main">
+        <form id="register-form">
+            <h1>Create your account</h1>
+            <p class="hint">How would you like to join?</p>
+
+            <div class="types">
+                <label><input type="radio" name="accountType" value="DONOR" checked><span>Donor</span></label>
+                <label><input type="radio" name="accountType" value="CREATOR"><span>Creator</span></label>
+                <label><input type="radio" name="accountType" value="ORGANIZATION"><span>Organization</span></label>
+            </div>
+
+            <label>Full name
+                <input type="text" name="fullName" autocomplete="name" maxlength="150" required>
+            </label>
+            <label>Email
+                <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label>Password (8 characters or more)
+                <span class="password">
+                    <input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+                    <button type="button" class="show">Show</button>
+                </span>
+            </label>
+
+            <p class="error" role="alert"></p>
+            <button class="submit">Create account</button>
+            <p class="switch">Already have an account? <a href="login.html">Log in</a></p>
+        </form>
+    </main>
+
+    <script src="common.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

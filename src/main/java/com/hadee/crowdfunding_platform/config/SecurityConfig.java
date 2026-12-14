@@ -33,22 +33,29 @@ public class SecurityConfig {
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
-                                                .authorizeHttpRequests(auth -> auth
+                .authorizeHttpRequests(auth -> auth
+                        // Signing up, logging in and verifying email need no token
                         .requestMatchers(HttpMethod.POST,
                                 "/api/auth/register",
-                                "/api/auth/login").permitAll()
+                                "/api/auth/login",
+                                "/api/auth/verify-email",
+                                "/api/auth/resend-code").permitAll()
                         .requestMatchers("/error").permitAll()
+
                         // Swagger documentation page and the API description it reads
                         .requestMatchers(HttpMethod.GET,
-                        "/swagger-ui.html",
-                        "/swagger-ui/**",
-                        "/v3/api-docs",
-                        "/v3/api-docs/**").permitAll()
+                                "/swagger-ui.html",
+                                "/swagger-ui/**",
+                                "/v3/api-docs",
+                                "/v3/api-docs/**").permitAll()
+
+                        // Website pages, styles, scripts and pictures
+                        .requestMatchers(HttpMethod.GET,
+                                "/", "/*.html", "/*.css", "/*.js", "/images/**").permitAll()
 
                         // Payment gateway calls this without a login token; the signature protects it
                         .requestMatchers(HttpMethod.POST, "/api/webhooks/razorpay").permitAll()
 
-                        
                         // "my" is listed FIRST so it stays private: Spring uses the first rule that matches.
                         .requestMatchers(HttpMethod.GET, "/api/campaigns/my").authenticated()
 

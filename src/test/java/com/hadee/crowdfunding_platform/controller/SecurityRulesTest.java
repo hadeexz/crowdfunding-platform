@@ -27,6 +27,7 @@ import com.hadee.crowdfunding_platform.service.AuthService;
 import com.hadee.crowdfunding_platform.service.CampaignService;
 import com.hadee.crowdfunding_platform.service.DonationQueryService;
 import com.hadee.crowdfunding_platform.service.DonationService;
+import com.hadee.crowdfunding_platform.service.EmailVerificationService;
 import com.hadee.crowdfunding_platform.service.JwtService;
 import com.hadee.crowdfunding_platform.service.PayoutAdminService;
 import com.hadee.crowdfunding_platform.service.WebhookService;
@@ -53,6 +54,7 @@ class SecurityRulesTest {
     @MockitoBean private DonationQueryService donationQueryService;
     @MockitoBean private WebhookService webhookService;
     @MockitoBean private AuthService authService;
+    @MockitoBean private EmailVerificationService emailVerificationService;
 
     // ---------- who may enter the admin area ----------
 

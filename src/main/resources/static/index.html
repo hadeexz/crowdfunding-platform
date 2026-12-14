@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GiveLives | Crowdfunding that gives lives</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<p class="demo-note">Portfolio demo project. No real money is collected.</p>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+    <a class="logo" href="#home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28S3 20.5 3 11.5C3 7.4 6.2 5 9.5 5c2.8 0 5.2 1.7 6.5 4 1.300-2.300 3.700-4 6.500-4C25.800 5 29 7.400 29 11.500 29 20.500 16 28 16 28z"/></svg>
+        Give<span>Lives</span>
+    </a>
+    <button class="menu-button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav>
+        <a href="#causes">Causes</a>
+        <a href="#campaigns">Campaigns</a>
+        <a href="#how">How it works</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-outline" href="#campaigns">Donate Now <i>↗</i></a>
+    </nav>
+</header>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero" id="home" >
+    <background-image src="images/hug.jpeg" alt="Partner name">
+    <p class="eyebrow">Every rupee carries hope</p>
+    <h1>A crowdfunding platform that <em>gives lives</em></h1>
+    <p class="lead">Donate to a cause, or create a campaign of your own.</p>
+    <p class="touching">Somewhere tonight, a child is waiting for a meal,<br>and a mother is waiting for one more chance. You can be that chance.</p>
+    <div class="actions">
+        <a class="btn btn-solid" href="#campaigns">Donate Now <i>↗</i></a>
+        <a class="btn btn-outline" href="register.html?type=CREATOR">Create Campaign <i>↗</i></a>
+    </div>
+</section>
+
+<!-- ===== NUMBERS (CHANGE data-count and data-suffix later) ===== -->
+<section class="stats reveal">
+    <div><strong data-count="100" data-suffix="+">100+</strong><span>Campaigns</span></div>
+    <div><strong data-count="50" data-suffix="K+">50K+</strong><span>Donations</span></div>
+    <p>figures may change</p>
+</section>
+
+<!-- ===== PARTNERS (replace each div with <img src="images/partner1.png" alt="Partner name">) ===== -->
+<section class="partners reveal">
+    <h2>Our partners</h2>
+    <div class="partner-row">
+        <div>Partner 1</div><div>Partner 2</div><div>Partner 3</div><div>Partner 4</div>
+    </div>
+</section>
+
+<!-- ===== FLOATING CAUSE CARDS (photos: put them in static/images) ===== -->
+<section class="causes" id="causes">
+    <h2>Causes that need you</h2>
+    <p class="sub">Behind every cause is a person hoping someone will care.</p>
+    <div class="marquee">
+        <div class="track">
+            <article class="cause"><span class="icon">🍲</span><img src="images/hunger.jpg" alt="" onerror="this.remove()"><div><small>Hunger</small><h3>A warm meal for families who have none</h3></div></article>
+            <article class="cause"><span class="icon">🧸</span><img src="images/war-children.jpg" alt="" onerror="this.remove()"><div><small>Children of war</small><h3>Give a childhood back its safety</h3></div></article>
+            <article class="cause"><span class="icon">🎗️</span><img src="images/cancer.jpg" alt="" onerror="this.remove()"><div><small>Cancer care</small><h3>Treatment should not wait for money</h3></div></article>
+            <article class="cause"><span class="icon">📚</span><img src="images/education.jpg" alt="" onerror="this.remove()"><div><small>Education</small><h3>One school bag can change a future</h3></div></article>
+            <article class="cause"><span class="icon">💧</span><img src="images/water.jpg" alt="" onerror="this.remove()"><div><small>Clean water</small><h3>Water that does not make a child sick</h3></div></article>
+            <article class="cause"><span class="icon">🏠</span><img src="images/disaster.jpg" alt="" onerror="this.remove()"><div><small>Disaster relief</small><h3>Help a family stand up again</h3></div></article>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CAMPAIGNS FROM OUR BACKEND ===== -->
+<section class="campaigns" id="campaigns">
+    <h2>Live campaigns</h2>
+    <p class="sub">Real data from our platform.</p>
+    <p id="message">Loading campaigns...</p>
+    <div id="campaign-list" class="grid"></div>
+</section>
+
+<!-- ===== WHERE THE MONEY GOES ===== -->
+<section class="money reveal">
+    <h2>Out of every ₹100, <em>₹90</em> goes to the campaign</h2>
+    <div class="split"><span class="to-cause">₹90 to the cause</span><span class="to-fee">₹10</span></div>
+    <p>The ₹10 is our service fee. If a campaign misses its goal by the deadline, donors are refunded after this fee.</p>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how" id="how">
+    <h2>How it works</h2>
+    <div class="steps">
+        <article class="reveal"><b>01</b><h3>Get verified</h3><p>Create an account and submit your KYC. We check creators before they can raise money.</p></article>
+        <article class="reveal"><b>02</b><h3>Start a campaign</h3><p>Tell your story, set a goal and choose a deadline from 7 to 90 days.</p></article>
+        <article class="reveal"><b>03</b><h3>Receive support</h3><p>Donors give any amount. Large payouts are reviewed before release.</p></article>
+    </div>
+</section>
+</main>
+
+<!-- ===== FOOTER (CHANGE links and texts here) ===== -->
+<footer id="contact">
+    <div class="footer-grid">
+        <div>
+            <p class="footer-line">Small gifts, given together, can save a life.</p>
+            <p class="social"><a href="#">LinkedIn</a><a href="#">YouTube</a><a href="#">Instagram</a></p>
+        </div>
+        <div><h4>Explore</h4><a href="#causes">Causes</a><a href="#campaigns">Campaigns</a><a href="#how">How it works</a></div>
+        <div><h4>Company</h4><a href="#">About us</a><a href="#">Team</a><a href="#">FAQ</a></div>
+        <div><h4>Resources</h4><a href="swagger-ui.html">API docs</a><a href="https://github.com/hadeexz/crowdfunding-platform">GitHub</a></div>
+    </div>
+    <div class="footer-contact">
+        <span>Email: <b>your-email@example.com</b></span>
+        <span>Phone: <b>Your phone number</b></span>
+        <span>Your city, India</span>
+    </div>
+    <p class="legal"><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a></p>
+    <p class="watermark" aria-hidden="true">GiveLives</p>
+    <p class="copy">© 2026 GiveLives. All rights reserved.</p>
+</footer>
+<script src="common.js"></script>
+<script src="app.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
