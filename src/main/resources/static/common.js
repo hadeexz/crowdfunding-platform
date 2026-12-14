@@ -73,4 +73,68 @@ function showAccountInNav() {
     nav.insertBefore(out, lastButton);
 }
 
+// Formats a number as Indian rupees, for example ₹1,50,000
+function rupees(amount) {
+    return "₹" + Number(amount).toLocaleString("en-IN");
+}
+
+// Creates one HTML element with text inside it.
+// textContent shows user text as plain text, so nobody can inject a script.
+function element(tag, text) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    return el;
+}
+
+const STATUS_NAMES = {
+    ACTIVE: "Live", GOAL_REACHED: "Goal reached", SUCCESSFUL: "Successful",
+    FAILED: "Did not reach goal", REFUNDED: "Refunded"
+};
+
+// Builds the box for one campaign (used by the home page and the campaigns page)
+function campaignCard(c) {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    if (c.imageUrl) {
+        const image = document.createElement("img");
+        image.src = c.imageUrl;
+        image.alt = "";
+        image.onerror = () => image.remove();   // hide a broken picture
+        card.append(image);
+    }
+
+    const bar = document.createElement("progress");
+    bar.max = 100;
+    bar.value = c.progressPercent;
+
+    const running = c.status === "ACTIVE" || c.status === "GOAL_REACHED";
+    const status = STATUS_NAMES[c.status] || c.status;
+
+    const body = document.createElement("div");
+    body.append(
+        element("h3", c.title),
+        element("small", "by " + c.creatorName),
+        bar,
+        element("p", rupees(c.currentAmount) + " raised of " + rupees(c.goalAmount)),
+        element("small", running ? status + " · " + c.daysLeft + " days left" : status)
+    );
+    card.append(body);
+    return card;
+}
+
+// Opens and closes the menu on phones
+function setUpMenu() {
+    const button = document.querySelector(".menu-button");
+    const nav = document.querySelector("nav");
+    if (!button || !nav) return;
+
+    button.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        button.setAttribute("aria-expanded", open);
+    });
+    nav.addEventListener("click", () => nav.classList.remove("open"));
+}
+
 showAccountInNav();
+setUpMenu();

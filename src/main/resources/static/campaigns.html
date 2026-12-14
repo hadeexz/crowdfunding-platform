@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All campaigns | GiveLives</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<p class="demo-note">Portfolio demo project. No real money is collected.</p>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+    <a class="logo" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28S3 20.5 3 11.5C3 7.4 6.2 5 9.5 5c2.8 0 5.2 1.7 6.5 4 1.300-2.300 3.700-4 6.500-4C25.800 5 29 7.400 29 11.500 29 20.500 16 28 16 28z"/></svg>
+        Give<span>Lives</span>
+    </a>
+    <button class="menu-button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav>
+        <a href="index.html#causes">Causes</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="index.html#how">How it works</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-outline" href="campaigns.html">Donate Now <i>↗</i></a>
+    </nav>
+</header>
+
+<main>
+<section class="page-head">
+    <h1>All <em>campaigns</em></h1>
+    <p>Find a cause that matters to you.</p>
+</section>
+
+<section class="campaigns listing">
+    <form id="filters" class="filters" role="search">
+        <input type="search" name="q" placeholder="Search by title" maxlength="100" aria-label="Search">
+        <select name="category" aria-label="Category">
+            <option value="">All categories</option>
+            <option value="MEDICAL">Medical</option>
+            <option value="EDUCATION">Education</option>
+            <option value="DISASTER_RELIEF">Disaster relief</option>
+            <option value="ANIMAL_WELFARE">Animal welfare</option>
+            <option value="COMMUNITY">Community</option>
+            <option value="ENVIRONMENT">Environment</option>
+            <option value="OTHER">Other</option>
+        </select>
+        <select name="status" aria-label="Status">
+            <option value="">Live</option>
+            <option value="GOAL_REACHED">Goal reached</option>
+            <option value="SUCCESSFUL">Successful</option>
+            <option value="FAILED">Did not reach goal</option>
+            <option value="REFUNDED">Refunded</option>
+        </select>
+        <select name="sort" aria-label="Sort by">
+            <option value="newest">Newest</option>
+            <option value="ending-soon">Ending soon</option>
+            <option value="most-funded">Most funded</option>
+        </select>
+    </form>
+
+    <p id="message" aria-live="polite">Loading campaigns...</p>
+    <div id="campaign-list" class="grid"></div>
+
+    <div id="pager" class="pager" hidden>
+        <button type="button" id="previous">← Previous</button>
+        <span id="page-number"></span>
+        <button type="button" id="next">Next →</button>
+    </div>
+</section>
+</main>
+
+<footer class="small-footer">
+    <p>© 2026 GiveLives. Portfolio demo project.</p>
+</footer>
+
+<script src="common.js"></script>
+<script src="campaigns.js"></script>
+</body>
+</html>

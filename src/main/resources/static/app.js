@@ -1,52 +1,12 @@
+// Code for the home page only. Shared pieces live in common.js.
+
 // ===== 1. Live campaigns from our backend =====
-
-// Formats a number as Indian rupees, for example ₹1,50,000
-function rupees(amount) {
-    return "₹" + Number(amount).toLocaleString("en-IN");
-}
-
-// Creates one HTML element with text inside it.
-// textContent shows user text as plain text, so nobody can inject a script.
-function element(tag, text) {
-    const el = document.createElement(tag);
-    el.textContent = text;
-    return el;
-}
-
-// Builds the box for one campaign
-function campaignCard(c) {
-    const card = document.createElement("article");
-    card.className = "card";
-
-    if (c.imageUrl) {
-        const image = document.createElement("img");
-        image.src = c.imageUrl;
-        image.alt = "";
-        image.onerror = () => image.remove();   // hide a broken picture
-        card.append(image);
-    }
-
-    const bar = document.createElement("progress");
-    bar.max = 100;
-    bar.value = c.progressPercent;
-
-    const body = document.createElement("div");
-    body.append(
-        element("h3", c.title),
-        element("small", "by " + c.creatorName),
-        bar,
-        element("p", rupees(c.currentAmount) + " raised of " + rupees(c.goalAmount)),
-        element("small", c.status + " · " + c.daysLeft + " days left")
-    );
-    card.append(body);
-    return card;
-}
 
 // Asks our backend for the campaigns and puts them on the page
 async function loadCampaigns() {
     const message = document.getElementById("message");
     try {
-        const response = await fetch("/api/campaigns");
+        const response = await fetch("/api/campaigns?size=6");
         if (!response.ok) {
             throw new Error("Server answered " + response.status);
         }
@@ -63,19 +23,7 @@ async function loadCampaigns() {
     }
 }
 
-// ===== 2. Menu button on phones =====
-function setUpMenu() {
-    const button = document.querySelector(".menu-button");
-    const nav = document.querySelector("nav");
-
-    button.addEventListener("click", () => {
-        const open = nav.classList.toggle("open");
-        button.setAttribute("aria-expanded", open);
-    });
-    nav.addEventListener("click", () => nav.classList.remove("open"));
-}
-
-// ===== 3. Floating cards: add a second copy so the loop has no gap =====
+// ===== 2. Floating cards: add a second copy so the loop has no gap =====
 function setUpMarquee() {
     const track = document.querySelector(".track");
     [...track.children].forEach(card => {
@@ -87,7 +35,7 @@ function setUpMarquee() {
     });
 }
 
-// ===== 4. Sections fade in and numbers count up when you scroll to them =====
+// ===== 3. Sections fade in and numbers count up when you scroll to them =====
 function countUp(number) {
     const target = Number(number.dataset.count);
     const start = performance.now();
@@ -117,7 +65,6 @@ function setUpScrollEffects() {
     });
 }
 
-setUpMenu();
 setUpMarquee();
 setUpScrollEffects();
 loadCampaigns();
