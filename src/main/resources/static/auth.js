@@ -89,6 +89,81 @@ if (loginForm) {
     });
 }
 
+// ===== Forgot password popup (login page) =====
+function setUpForgotPassword(loginForm) {
+    const link = document.createElement("button");
+    link.type = "button";
+    link.className = "forgot";
+    link.textContent = "Forgot password?";
+    loginForm.querySelector(".error").before(link);
+
+    const popup = document.createElement("dialog");
+    popup.className = "popup";
+    popup.innerHTML = `
+        <button type="button" class="close" aria-label="Close">×</button>
+        <form class="step-email">
+            <h2>Reset password</h2>
+            <p class="hint">We will email you a 6-digit code.</p>
+            <label>Email <input type="email" name="email" autocomplete="email" required></label>
+            <p class="error" role="alert"></p>
+            <button class="submit">Send code</button>
+        </form>
+        <form class="step-reset" hidden>
+            <h2>New password</h2>
+            <p class="hint">If an account exists, a code is on its way. Check Spam too.</p>
+            <label>Code
+                <input class="code" name="code" inputmode="numeric" autocomplete="one-time-code"
+                       pattern="[0-9]{6}" maxlength="6" required>
+            </label>
+            <label>New password (8 characters or more)
+                <input type="password" name="newPassword" autocomplete="new-password"
+                       minlength="8" maxlength="72" required>
+            </label>
+            <p class="error" role="alert"></p>
+            <button class="submit">Change password</button>
+            <p class="switch">No code? <button type="button" class="resend">Send again</button></p>
+        </form>`;
+    document.body.append(popup);
+
+    const emailStep = popup.querySelector(".step-email");
+    const resetStep = popup.querySelector(".step-reset");
+    let email = "";
+
+    link.addEventListener("click", () => {
+        emailStep.reset();
+        resetStep.reset();
+        popup.querySelectorAll(".error").forEach(e => e.textContent = "");
+        emailStep.hidden = false;
+        resetStep.hidden = true;
+        emailStep.elements.email.value = loginForm.elements.email.value;
+        popup.showModal();
+    });
+    popup.querySelector(".close").addEventListener("click", () => popup.close());
+
+    onSubmit(emailStep, async data => {
+        await api("/api/auth/forgot-password", "POST", data);
+        email = data.email;
+        emailStep.hidden = true;
+        resetStep.hidden = false;
+    });
+
+    onSubmit(resetStep, async ({ code, newPassword }) => {
+        await api("/api/auth/reset-password", "POST", { email, code, newPassword });
+        await logIn(email, newPassword);
+    });
+
+    popup.querySelector(".resend").addEventListener("click", async () => {
+        const error = resetStep.querySelector(".error");
+        try {
+            await api("/api/auth/forgot-password", "POST", { email });
+            error.textContent = "You can get one new code per minute. Check your inbox.";
+        } catch (problem) {
+            error.textContent = problem.message;
+        }
+    });
+}
+if (loginForm) setUpForgotPassword(loginForm);
+
 const registerForm = document.getElementById("register-form");
 if (registerForm) {
     onSubmit(registerForm, async (data, form) => {

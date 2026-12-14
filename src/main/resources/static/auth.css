@@ -42,3 +42,12 @@
 .auth input.code { font-size: 1.6rem; letter-spacing: .5em; text-align: center; }
 .resend { border: 0; background: none; font: inherit; font-weight: 600; color: var(--green); cursor: pointer; }
 .resend:disabled { color: var(--grey); cursor: default; }
+
+/* Forgot password popup */
+.forgot { display: block; margin: -8px 0 0 auto; border: 0; background: none; font: inherit; font-size: .9rem; font-weight: 600; color: var(--green); cursor: pointer; }
+.popup { margin: auto; width: min(420px, 92vw); padding: 34px 28px 28px; border: 0; border-radius: 22px; box-shadow: 0 24px 60px rgba(0,0,0,.25); }
+.popup::backdrop { background: rgba(20,26,23,.55); backdrop-filter: blur(4px); }
+.popup[open] { animation: rise .3s both; }
+.popup form { max-width: none; animation: none; }
+.popup h2 { text-align: left; font-size: 1.8rem; margin-bottom: 4px; }
+.close { position: absolute; top: 12px; right: 16px; border: 0; background: none; font-size: 1.6rem; color: var(--grey); cursor: pointer; }

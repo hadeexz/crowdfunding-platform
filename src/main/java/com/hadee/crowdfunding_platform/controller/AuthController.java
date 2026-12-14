@@ -15,6 +15,7 @@ import com.hadee.crowdfunding_platform.dto.LoginRequest;
 import com.hadee.crowdfunding_platform.dto.LoginResponse;
 import com.hadee.crowdfunding_platform.dto.RegisterRequest;
 import com.hadee.crowdfunding_platform.dto.ResendCodeRequest;
+import com.hadee.crowdfunding_platform.dto.ResetPasswordRequest;
 import com.hadee.crowdfunding_platform.dto.VerifyEmailRequest;
 import com.hadee.crowdfunding_platform.service.EmailVerificationService;
 import com.hadee.crowdfunding_platform.dto.UserResponse;
@@ -46,6 +47,24 @@ public class AuthController {
             @Valid @RequestBody VerifyEmailRequest request) {
         emailVerificationService.verify(request.email(), request.password(), request.code());
         return ResponseEntity.ok(Map.of("message", "Email verified. You can log in now."));
+    }
+
+    @Operation(summary = "Forgot password: email a code")
+    @PostMapping("/forgot-password")
+    public ResponseEntity<Map<String, String>> forgotPassword(
+            @Valid @RequestBody ResendCodeRequest request) {
+        emailVerificationService.sendResetCode(request.email());
+        return ResponseEntity.ok(Map.of("message",
+                "If an account exists for this email, a code has been sent."));
+    }
+
+    @Operation(summary = "Set a new password with the emailed code")
+    @PostMapping("/reset-password")
+    public ResponseEntity<Map<String, String>> resetPassword(
+            @Valid @RequestBody ResetPasswordRequest request) {
+        emailVerificationService.resetPassword(
+                request.email(), request.code(), request.newPassword());
+        return ResponseEntity.ok(Map.of("message", "Password changed. You can log in now."));
     }
 
     @Operation(summary = "Send a new code")

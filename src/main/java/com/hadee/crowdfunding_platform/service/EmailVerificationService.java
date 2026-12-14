@@ -83,6 +83,39 @@ public class EmailVerificationService {
         user.setEmailCodeAttempts(0);
     }
 
+    // Forgot password: email a code. Says nothing about whether the account exists.
+    @Transactional
+    public void sendResetCode(String email) {
+        userRepository.findByEmail(email.trim().toLowerCase())
+                .filter(user -> !user.isBanned() && !sentRecently(user))
+                .ifPresent(this::sendCode);
+    }
+
+    // The code proves the person owns the email, so they may choose a new password
+    @Transactional(noRollbackFor = { IllegalArgumentException.class, ConflictException.class })
+    public void resetPassword(String email, String code, String newPassword) {
+        String wrong = "Wrong email or code";
+        User user = userRepository.findByEmail(email.trim().toLowerCase())
+                .filter(found -> !found.isBanned() && found.getEmailCodeHash() != null)
+                .orElseThrow(() -> new IllegalArgumentException(wrong));
+
+        if (userRepository.useOneAttempt(user.getId(), MAX_ATTEMPTS) == 0) {
+            throw new ConflictException("Too many wrong tries. Please ask for a new code.");
+        }
+        if (user.getEmailCodeExpiresAt().isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException("This code has expired. Please ask for a new one.");
+        }
+        if (!passwordEncoder.matches(code, user.getEmailCodeHash())) {
+            throw new IllegalArgumentException(wrong);
+        }
+
+        user.setPasswordHash(passwordEncoder.encode(newPassword));
+        user.setEmailVerified(true);
+        user.setEmailCodeHash(null);      // a code works only once
+        user.setEmailCodeExpiresAt(null);
+        user.setEmailCodeAttempts(0);
+    }
+
     // Says nothing about whether the account exists
     @Transactional
     public void resend(String email) {

@@ -39,7 +39,9 @@ public class SecurityConfig {
                                 "/api/auth/register",
                                 "/api/auth/login",
                                 "/api/auth/verify-email",
-                                "/api/auth/resend-code").permitAll()
+                                "/api/auth/resend-code",
+                                "/api/auth/forgot-password",
+                                "/api/auth/reset-password").permitAll()
                         .requestMatchers("/error").permitAll()
 
                         // Swagger documentation page and the API description it reads
