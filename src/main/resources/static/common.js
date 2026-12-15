@@ -93,8 +93,9 @@ const STATUS_NAMES = {
 
 // Builds the box for one campaign (used by the home page and the campaigns page)
 function campaignCard(c) {
-    const card = document.createElement("article");
+    const card = document.createElement("a");   // the whole card opens the campaign
     card.className = "card";
+    card.href = "campaign.html?id=" + c.id;
 
     if (c.imageUrl) {
         const image = document.createElement("img");

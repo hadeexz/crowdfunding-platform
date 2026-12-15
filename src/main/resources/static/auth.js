@@ -27,9 +27,16 @@ function onSubmit(form, action) {
     });
 }
 
+// After login, go back to the campaign the person came from.
+// Only our own campaign page is allowed, so a link cannot send people elsewhere.
+function nextPage() {
+    const next = new URLSearchParams(location.search).get("next") || "";
+    return /^campaign\.html\?id=\d+$/.test(next) ? next : "index.html";
+}
+
 async function logIn(email, password) {
     saveSession(await api("/api/auth/login", "POST", { email, password }));
-    location.href = "index.html";
+    location.href = nextPage();
 }
 
 // Replaces the current form with the "enter your code" screen.
