@@ -1,0 +1,15 @@
+/* My donations page */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; max-width: 800px; margin: 0 auto 24px; }
+.tabs button { padding: 9px 18px; font: inherit; border: 1px solid #dbe2de; border-radius: 50px; background: var(--white); cursor: pointer; }
+.tabs button.on { background: var(--green); border-color: var(--green); color: var(--white); }
+.donations { list-style: none; max-width: 800px; margin: 0 auto; display: grid; gap: 14px; }
+.donation { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 20px; border-radius: 16px; background: var(--white); box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+.donation h3 { font-size: 1.15rem; overflow-wrap: anywhere; }
+.donation h3 a:hover { color: var(--green); }
+.donation .amount { font-family: "Fraunces", Georgia, serif; font-size: 1.5rem; text-align: right; }
+.donation small, .donation .note { color: var(--grey); }
+.donation .note { grid-column: 1 / -1; margin-top: 6px; padding: 10px 12px; border-radius: 10px; background: var(--green-soft); color: var(--black); font-size: .95rem; }
+.badge { display: inline-block; padding: 2px 10px; margin-left: 8px; border-radius: 50px; font-size: .75rem; font-weight: 600; background: var(--green-soft); color: var(--green); vertical-align: middle; }
+.badge.PENDING { background: #fbf3dd; color: #8a6a12; }
+.badge.FAILED { background: #fbe7e5; color: #b3261e; }
+.badge.REFUNDED { background: #ececec; color: var(--grey); }

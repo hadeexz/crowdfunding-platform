@@ -70,6 +70,10 @@ function showAccountInNav() {
     });
 
     nav.insertBefore(name, lastButton);
+        const mine = document.createElement("a");
+    mine.href = "my-donations.html";
+    mine.textContent = "My donations";
+    nav.insertBefore(mine, lastButton);
     nav.insertBefore(out, lastButton);
 }
 
