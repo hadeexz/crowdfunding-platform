@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaign | GiveLives</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="creator.css">
+</head>
+<body>
+
+<p class="demo-note">Portfolio demo project. No real money is collected.</p>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+    <a class="logo" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28S3 20.5 3 11.5C3 7.4 6.2 5 9.5 5c2.8 0 5.2 1.7 6.5 4 1.300-2.300 3.700-4 6.500-4C25.800 5 29 7.400 29 11.500 29 20.500 16 28 16 28z"/></svg>
+        Give<span>Lives</span>
+    </a>
+    <button class="menu-button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav>
+        <a href="index.html#causes">Causes</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="index.html#how">How it works</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-outline" href="campaigns.html">Donate Now <i>↗</i></a>
+    </nav>
+</header>
+
+<main>
+<section class="page-head">
+    <h1 id="heading">Start a <em>campaign</em></h1>
+    <p id="subheading">Tell your story and set a goal.</p>
+</section>
+
+<section class="make">
+    <p id="message" aria-live="polite">Loading...</p>
+    <p id="notice" class="notice" hidden></p>
+
+    <form id="campaign-form" hidden>
+        <label>Title
+            <input name="title" maxlength="150" required>
+        </label>
+        <label>Category
+            <select name="category" required>
+                <option value="MEDICAL">Medical</option>
+                <option value="EDUCATION">Education</option>
+                <option value="DISASTER_RELIEF">Disaster relief</option>
+                <option value="ANIMAL_WELFARE">Animal welfare</option>
+                <option value="COMMUNITY">Community</option>
+                <option value="ENVIRONMENT">Environment</option>
+                <option value="OTHER">Other</option>
+            </select>
+        </label>
+        <label>Your story
+            <textarea name="description" rows="8" minlength="20" maxlength="10000" required></textarea>
+            <small>At least 20 characters. Say who needs help and how the money will be used.</small>
+        </label>
+        <label>Picture link (optional)
+            <input type="url" name="imageUrl" placeholder="https://..." maxlength="500">
+        </label>
+        <div class="two">
+            <label>Goal (₹)
+                <input type="number" name="goalAmount" min="1000" step="0.01" inputmode="decimal" required>
+                <small id="goal-hint">At least ₹1,000.</small>
+            </label>
+            <label>Days to raise it
+                <input type="number" name="durationDays" min="7" max="90" step="1" required>
+                <small>Between 7 and 90 days.</small>
+            </label>
+        </div>
+
+        <p class="error" role="alert"></p>
+        <button class="submit" id="save">Publish campaign</button>
+    </form>
+</section>
+</main>
+
+<footer class="small-footer">
+    <p>© 2026 GiveLives. Portfolio demo project.</p>
+</footer>
+
+<script src="common.js"></script>
+<script src="campaign-form.js"></script>
+</body>
+</html>

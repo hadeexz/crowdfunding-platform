@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification | GiveLives</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="kyc.css">
+</head>
+<body>
+
+<p class="demo-note">Portfolio demo project. No real money is collected.</p>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+    <a class="logo" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28S3 20.5 3 11.5C3 7.4 6.2 5 9.5 5c2.8 0 5.2 1.7 6.5 4 1.300-2.300 3.700-4 6.500-4C25.800 5 29 7.400 29 11.500 29 20.500 16 28 16 28z"/></svg>
+        Give<span>Lives</span>
+    </a>
+    <button class="menu-button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav>
+        <a href="index.html#causes">Causes</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="index.html#how">How it works</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-outline" href="campaigns.html">Donate Now <i>↗</i></a>
+    </nav>
+</header>
+
+<main>
+<section class="page-head">
+    <h1>Creator <em>verification</em></h1>
+    <p>We check creators before they can raise money. It keeps donors safe.</p>
+</section>
+
+<section class="kyc">
+    <p id="message" aria-live="polite">Loading...</p>
+
+    <div id="status-box" class="status-box" hidden></div>
+
+    <form id="kyc-form" hidden>
+        <p class="demo">Demo project: use a <b>sample image</b>, not your real ID. This page is public.</p>
+
+        <label>Document type
+            <select name="documentType" required></select>
+        </label>
+        <label>Last 4 characters of the document number
+            <input name="documentNumberLast4" maxlength="4" pattern="[A-Za-z0-9]{4}" autocomplete="off" required>
+            <small>We store only these 4, shown as XXXXXX1234. Never the full number.</small>
+        </label>
+        <label>Link to the document image
+            <input type="url" name="documentFileUrl" placeholder="https://..." maxlength="500" required>
+            <small>Upload the image to a site such as Google Drive or Imgur, make it viewable by link, and paste the https link.</small>
+        </label>
+
+        <p class="error" role="alert"></p>
+        <button class="submit">Submit for review</button>
+    </form>
+</section>
+</main>
+
+<footer class="small-footer">
+    <p>© 2026 GiveLives. Portfolio demo project.</p>
+</footer>
+
+<script src="common.js"></script>
+<script src="kyc.js"></script>
+</body>
+</html>

@@ -58,6 +58,13 @@ function showAccountInNav() {
         return;
     }
 
+            for (const [text, href] of [["My campaigns", "my-campaigns.html"], ["Start campaign", "campaign-form.html"]]) {
+            const item = document.createElement("a");
+            item.href = href;
+            item.textContent = text;
+            nav.insertBefore(item, lastButton);
+        }
+
     const name = document.createElement("span");
     name.textContent = "Hi, " + session.user.fullName.split(" ")[0];
 
@@ -70,11 +77,27 @@ function showAccountInNav() {
     });
 
     nav.insertBefore(name, lastButton);
+
+        if (session.user.accountType === "CREATOR" || session.user.accountType === "ORGANIZATION") {
+        const verify = document.createElement("a");
+        verify.href = "kyc.html";
+        verify.textContent = "Verification";
+        nav.insertBefore(verify, lastButton);
+    }
+
+
         const mine = document.createElement("a");
     mine.href = "my-donations.html";
     mine.textContent = "My donations";
     nav.insertBefore(mine, lastButton);
     nav.insertBefore(out, lastButton);
+
+    if (session.user.role === "ADMIN") {
+    const adminLink = document.createElement("a");
+    adminLink.href = "admin.html";
+    adminLink.textContent = "Admin";
+    nav.insertBefore(adminLink, lastButton);
+}
 }
 
 // Formats a number as Indian rupees, for example ₹1,50,000

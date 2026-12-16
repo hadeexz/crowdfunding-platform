@@ -12,7 +12,7 @@ let latestRequest = 0; // so a slow old answer cannot replace a newer one
 // Reads the filters from the address bar, so a search can be shared or refreshed
 function readAddress() {
     const params = new URLSearchParams(location.search);
-    for (const name of ["q", "category", "status", "sort"]) {
+    for (const name of ["q", "category", "sort"]) {
         if (params.has(name)) filters.elements[name].value = params.get(name);
     }
     page = Math.max(0, parseInt(params.get("page"), 10) || 0);

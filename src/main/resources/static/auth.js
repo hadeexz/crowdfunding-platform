@@ -31,7 +31,7 @@ function onSubmit(form, action) {
 // Only our own campaign page is allowed, so a link cannot send people elsewhere.
 function nextPage() {
     const next = new URLSearchParams(location.search).get("next") || "";
-        return /^(campaign\.html\?id=\d+|my-donations\.html)$/.test(next) ? next : "index.html";
+            return /^[a-z-]+\.html(\?id=\d+)?$/.test(next) ? next : "index.html";
 }
 
 async function logIn(email, password) {

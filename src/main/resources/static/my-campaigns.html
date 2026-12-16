@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My campaigns | GiveLives</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="donations.css">
+    <link rel="stylesheet" href="creator.css">
+</head>
+<body>
+
+<p class="demo-note">Portfolio demo project. No real money is collected.</p>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+    <a class="logo" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28S3 20.5 3 11.5C3 7.4 6.2 5 9.5 5c2.8 0 5.2 1.7 6.5 4 1.300-2.300 3.700-4 6.500-4C25.800 5 29 7.400 29 11.500 29 20.500 16 28 16 28z"/></svg>
+        Give<span>Lives</span>
+    </a>
+    <button class="menu-button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav>
+        <a href="index.html#causes">Causes</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="index.html#how">How it works</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-outline" href="campaigns.html">Donate Now <i>↗</i></a>
+    </nav>
+</header>
+
+<main>
+<section class="page-head">
+    <h1>My <em>campaigns</em></h1>
+    <p>Campaigns you started.</p>
+</section>
+
+<section class="campaigns listing">
+    <div class="mine-top">
+        <div class="tabs" id="tabs">
+            <button class="on" data-status="">All</button>
+            <button data-status="ACTIVE">Live</button>
+            <button data-status="GOAL_REACHED">Goal reached</button>
+            <button data-status="SUCCESSFUL">Successful</button>
+            <button data-status="FAILED">Failed</button>
+            <button data-status="SUSPENDED">Suspended</button>
+        </div>
+        <a class="btn btn-solid" href="campaign-form.html">New campaign <i>+</i></a>
+    </div>
+
+    <p id="message" aria-live="polite">Loading your campaigns...</p>
+    <ul id="mine" class="donations"></ul>
+
+    <div id="pager" class="pager" hidden>
+        <button type="button" id="previous">← Previous</button>
+        <span id="page-number"></span>
+        <button type="button" id="next">Next →</button>
+    </div>
+</section>
+</main>
+
+<footer class="small-footer">
+    <p>© 2026 GiveLives. Portfolio demo project.</p>
+</footer>
+
+<script src="common.js"></script>
+<script src="my-campaigns.js"></script>
+</body>
+</html>

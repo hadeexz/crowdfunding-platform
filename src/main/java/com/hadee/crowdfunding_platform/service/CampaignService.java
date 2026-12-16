@@ -381,9 +381,10 @@ public class CampaignService {
         return switch (s) {
             case "newest" -> Sort.by(Sort.Order.desc("startDate"), Sort.Order.desc("id"));
             case "ending-soon" -> Sort.by(Sort.Order.asc("deadline"), Sort.Order.desc("id"));
-            case "most-funded" -> Sort.by(Sort.Order.desc("currentAmount"), Sort.Order.desc("id"));
+                        case "most-funded" -> Sort.by(Sort.Order.desc("currentAmount"), Sort.Order.desc("id"));
+            case "least-funded" -> Sort.by(Sort.Order.asc("currentAmount"), Sort.Order.desc("id"));
             default -> throw new IllegalArgumentException(
-                    "Sort must be one of: newest, ending-soon, most-funded");
+                    "Sort must be one of: newest, ending-soon, most-funded, least-funded");
         };
     }
 
